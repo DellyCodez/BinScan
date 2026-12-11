@@ -11,5 +11,4 @@ data/val/
 data/test/
 models/*
 !models/README.md
-results/*_history.csv
-results/*_training.png
+data/README.txt
