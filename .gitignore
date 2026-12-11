@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+.env
+.DS_Store
+*.zip
+data/train/
+data/val/
+data/test/
+models/*
+!models/README.md
+results/*_history.csv
+results/*_training.png
