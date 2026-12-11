@@ -1,0 +1,5 @@
+Category,Train,Validation,Test,Total
+Compost,332,69,72,473
+Recycling,1397,299,298,1994
+Trash,698,150,149,997
+Total,2427,518,519,3464

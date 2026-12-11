@@ -1,20 +1,35 @@
 # Dataset
 
-The current candidate for Phase 4 is the team's cleaned NEU-Bin archive, BinScan_Final_Dataset.zip. Obtain the exact archive from the Phase 4 Discord discussion or a teammate. Before submission, add a stable instructor-accessible download location if redistribution is permitted, and test it from an account outside the team. The upstream source is https://github.com/ANKIT7044/NEU-Bin. NEU-Bin itself combines TrashNet and Waste-set; do not describe it as an originally single-source dataset.
+BinScan uses the team's prepared NEU-Bin archive, `BinScan_Final_Dataset.zip`, for its current model pipeline. NEU-Bin combines images from TrashNet and Waste-set.
 
-The team's archive README maps Organic to Compost, Other to Trash, and Paper/Plastic/G_M to Recycling. It retains existing approximately 70/15/15 splits. Do not split it again unless the team documents a reason and repeats all experiments.
+## Dataset development
 
-SHA-256 of the supplied ZIP:
+Our preliminary analysis used two public Kaggle datasets:
+
+- [Unified Waste Classification](https://www.kaggle.com/datasets/siddhantmaji/unified-waste-classification-dataset)
+- [Recyclable and Household Waste Classification](https://www.kaggle.com/datasets/alistairking/recyclable-and-household-waste-classification)
+
+The original selection contained 20,000 images: 8,000 compost, 4,000 recycling and 8,000 trash. Our Phase 3 analysis found 1,835 extra exact copies, class imbalance and limited variety in the trash category. A later experiment balanced the cleaned dataset to 8,538 images.
+
+The current prepared archive is based on [NEU-Bin](https://github.com/ANKIT7044/NEU-Bin). It maps Organic to Compost, Other to Trash, and Paper/Plastic/G_M to Recycling. The existing approximately 70/15/15 train, validation and test splits are retained.
+
+## Dataset checks
+
+- 3,464 images in three categories.
+- No exact duplicate files or unreadable images detected in the supplied archive.
+- The dataset audit records review of flagged cross-split perceptual-hash pairs. This does not rule out all near-duplicates or label errors.
+- Class imbalance remains; the training pipeline supports class weights.
+
+See [class counts](../results/dataset_summary.csv) for the distribution.
+
+## Dataset access
+
+Obtain the prepared ZIP from the team (shared in Discord) and place it in the repository root. The archive is kept outside Git due to its size and redistribution considerations. A publicly accessible copy of the exact prepared archive has not been verified.
+
+Run `python prepare_data.py` to extract and check the dataset. Keep the existing splits for comparisons.
+
+SHA-256 of the prepared archive:
+
+```text
 818e5b970bb9f8467d9ea93cee7156799f71d27c8b9766b99b319e610944afdc
-
-An independent byte-hash and Pillow verification check on the supplied archive found 3,464 distinct images, zero exact duplicate copies and zero unreadable images. The team's dataset audit says flagged cross-split perceptual-hash pairs were reviewed; that manual review was not independently repeated. No expert review of every disposal label has been completed.
-
-## Phase 3 history
-
-The original Phase 3 plan used two Kaggle datasets:
-- https://www.kaggle.com/datasets/siddhantmaji/unified-waste-classification-dataset
-- https://www.kaggle.com/datasets/alistairking/recyclable-and-household-waste-classification
-
-It started with 20,000 images (8,000 compost, 4,000 recycling, 8,000 trash). The Phase 3 analysis reported 1,835 extra exact copies and limited variety in the trash class. A teammate later reported a balanced 8,538-image version. These are earlier experiments, not the current training dataset.
-
-For the final report, explain the change, compare class diversity and label quality, cite the actual dataset source, and document any further cleaning. Keep the test set separate. Confirm dataset redistribution rights before publishing images.
+```

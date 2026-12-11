@@ -1,4 +1,6 @@
 # Notebooks
 
-- BinScan.ipynb: Colab setup, training, evaluation, and prediction commands.
-- Phase 3 EDA and the final dataset audit are existing team notebooks. The team has the original links in Discord; preserve them as historical evidence. The final audit is dataset-only and does not train a model. Add clean copies (with outputs cleared) here if the notebook authors agree. 
+- [BinScan.ipynb](BinScan.ipynb) — training and evaluation workflow for the CNN and MobileNetV2.
+- The team's Phase 3 exploratory analysis and final dataset audit were performed in Google Colab. The dataset findings are summarized in [data/README.md](../data/README.md) and [results/dataset_summary.csv](../results/dataset_summary.csv).
+
+Use a GPU runtime in Colab for model training.
