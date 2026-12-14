@@ -4,24 +4,76 @@ CS 450 — Fall 2026 | San Diego State University
 
 BinScan is a waste-sorting application that classifies photos into Compost, Recycling, or Trash. The project compares a CNN trained from scratch with a pretrained MobileNetV2 model. The selected model is used in a Gradio interface that supports image uploads, camera input, confidence scores and general disposal guidance.
 
-## Run the application
+## How to run BinScan
 
-The trained model is included in `models/`, so there is no need to download the dataset or train the model again to use the app. Use Python 3.13 (the recorded run used 3.13.18), preferably in a virtual environment.
+The trained model is already included. You do not need Google Colab, the dataset, a Google account or a GPU to use the app. Follow the steps below to run it on your computer.
 
-```bash
-git clone https://github.com/DellyCodez/BinScan.git
-cd BinScan
+### Windows
+
+**Step 1: Install Python**
+
+Download Python 3.12 or 3.13 from [python.org](https://www.python.org/downloads/). If you already have one of these versions, skip the installation. If the installer offers an **Add Python to PATH** option, check it before installing.
+
+**Step 2: Download the project**
+
+Click the green **Code** button at the top of this GitHub page, then click **Download ZIP**. Right-click the downloaded ZIP file and select **Extract All**. Open the extracted `BinScan-main` folder (the folder containing `app.py` and `requirements.txt`).
+
+**Step 3: Open PowerShell in the project folder**
+
+Click the address bar at the top of File Explorer, type `powershell` and press Enter. In the PowerShell window, check your Python version:
+
+```powershell
+python --version
+```
+
+It should show Python 3.12 or 3.13. If Python is not found, install it using Step 1 and reopen PowerShell.
+
+**Step 4: Install the required packages**
+
+Copy and run these commands one at a time. The first creates a separate Python environment for BinScan so it does not affect other projects.
+
+```powershell
 python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
-Activate the environment on Windows (`.venv\Scripts\activate` in Command Prompt) or macOS/Linux (`source .venv/bin/activate`). Then run:
+Wait until the installation finishes. You only need to do this the first time.
+
+**Step 5: Start the application**
+
+```powershell
+.\.venv\Scripts\python.exe app.py
+```
+
+Wait until PowerShell displays `Running on local URL: http://127.0.0.1:7860`. TensorFlow CPU/GPU warnings on Windows are normal as long as the app starts.
+
+**Step 6: Open BinScan in your browser**
+
+Open [http://127.0.0.1:7860](http://127.0.0.1:7860) (or the local URL displayed in PowerShell if it differs). Upload an image or use your camera to classify waste. Allow camera access if the browser asks.
+
+Keep PowerShell open while using the app. To stop it, press `Ctrl+C` in PowerShell. To use BinScan again later, reopen PowerShell in the same folder and repeat Steps 5 and 6.
+
+### macOS / Linux
+
+1. Install Python 3.12 or 3.13.
+2. Download and extract the ZIP using Step 2 above.
+3. Open Terminal, type `cd ` (including the space), drag the extracted project folder into Terminal, and press Enter.
+4. Run the following commands one at a time:
 
 ```bash
-python -m pip install -r requirements.txt
-python app.py
+python3 --version
+python3 -m venv .venv
+./.venv/bin/python -m pip install -r requirements.txt
+./.venv/bin/python app.py
 ```
 
-Open the local URL printed in the terminal (usually `http://127.0.0.1:7860`). A CPU is sufficient for inference; camera access depends on browser permissions. The standalone app does not require a Colab runtime. GitHub stores the files but does not host the running application.
+Make sure `python3 --version` shows Python 3.12 or 3.13 before continuing.
+
+5. Open [http://127.0.0.1:7860](http://127.0.0.1:7860) or the URL shown in Terminal. Keep Terminal open while using the app. Press `Ctrl+C` to stop it.
+
+After the first installation, only the last command is needed to launch the app again from the project folder.
+
+GitHub stores the project files; the application itself runs on your computer.
 
 ## Reproduce training
 
@@ -59,7 +111,21 @@ The large intermediate training checkpoints are not included because the noteboo
 
 ## Test
 
-After installing the dependencies, run `python tests/smoke_test.py` from the repository root to check the model's output and build the interface. This is a functional check, not an accuracy benchmark.
+This optional test checks that the saved model loads, produces valid output and builds the application interface. After Step 4, run the command for your operating system from the project folder:
+
+**Windows (PowerShell):**
+
+```powershell
+.\.venv\Scripts\python.exe tests/smoke_test.py
+```
+
+**macOS / Linux:**
+
+```bash
+./.venv/bin/python tests/smoke_test.py
+```
+
+A successful run prints `Model and application smoke test passed.` This is a functional check, not an accuracy benchmark.
 
 ## Team
 
