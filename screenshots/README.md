@@ -1,0 +1,1 @@
+Earlier application testing: screenshots illustrate camera use, a classification error, low-confidence warning and mobile layout. These are qualitative examples, not an independent test-set accuracy estimate.

@@ -1,0 +1,25 @@
+{
+    "model": "MobileNetV2",
+    "mobilenet_version": "Fine-tuned",
+    "class_names": [
+        "Compost",
+        "Recycling",
+        "Trash"
+    ],
+    "image_size": [
+        224,
+        224
+    ],
+    "normalization": "divide_by_255",
+    "seed": 42,
+    "validation_macro_f1": 0.8260588833912341,
+    "tensorflow_version": "2.21.0",
+    "python_version": "3.13.18",
+    "sklearn_version": "1.6.1",
+    "pillow_version": "13.0.0",
+    "train_count": 2427,
+    "validation_count": 518,
+    "test_count": 519,
+    "frozen_validation_macro_f1": 0.8100963977018214,
+    "fine_tuned_validation_macro_f1": 0.8260588833912341
+}

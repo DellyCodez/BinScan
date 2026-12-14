@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+BinScan_Final_Dataset.zip
+binscan_final_dataset/
+binscan_results/
+.gradio/

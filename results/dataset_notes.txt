@@ -1,0 +1,14 @@
+BINSCAN — FINAL PRE-TRAINING DATASET (NEU-Bin)
+
+Source: NEU-Bin image dataset, original dataset folders: Organic -> Compost, Other -> Trash, Paper/Plastic/G_M -> Recycling.
+This copy uses the 3-way mapping and cleaning decisions from the Phase 4 preparation.
+
+Each image lives under train/, val/, or test/ followed by Compost/, Recycling/, Trash/.
+Existing approximately 70/15/15 stratified splits are preserved.
+No exact duplicate files remain. We reviewed cross-split pairs flagged by perceptual hash, and confirmed that remaining flagged pairs are different objects.
+
+The images are intentionally NOT resized or normalized in this ZIP. Perform RGB conversion, 224x224 resize, normalization, and training-only augmentation in the model's input pipeline.
+
+Limitations: this is a practical prototype dataset, not a verified census of disposal rules. Some photographs show new/fresh materials, not items actively being thrown away. Some labels vary by local rules. A full expert review of every label has NOT been performed.
+
+See BinScan_Final_Dataset_Report.json, BinScan_Final_Image_Manifest.csv and BinScan_Final_Dataset_Audit.ipynb for counts and audit details.
