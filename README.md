@@ -75,6 +75,34 @@ After the first installation, only the last command is needed to launch the app 
 
 GitHub stores the project files; the application itself runs on your computer.
 
+### iPhone / Android
+
+BinScan can also be opened on your phone using a temporary Gradio link. No app installation is needed on the phone.
+
+**Step 1:** Complete the computer setup above first. Open PowerShell or Terminal in the project folder. If BinScan is already running, press `Ctrl+C` to stop it.
+
+**Step 2:** Run the command for your computer to start BinScan with a share link.
+
+Windows (PowerShell):
+
+```powershell
+.\.venv\Scripts\python.exe -c "from app import launch_binscan; launch_binscan('models', share=True)"
+```
+
+macOS / Linux:
+
+```bash
+./.venv/bin/python -c "from app import launch_binscan; launch_binscan('models', share=True)"
+```
+
+If you installed the packages directly without creating a virtual environment, use `python` (or `python3` on macOS/Linux) instead of the virtual environment's Python path in the command above.
+
+**Step 3:** Wait for the public URL ending in `.gradio.live` to appear in PowerShell or Terminal. Copy that URL (not the `127.0.0.1` address) and send it to your phone.
+
+**Step 4:** Open the link in Safari on iPhone or Chrome on Android. Upload a photo or use the camera, allow camera access if asked, and tap **Analyze item**. If the camera does not work, take a photo with your phone's camera app and upload it instead.
+
+Keep your computer connected to the internet and the terminal running while using the phone. The link is temporary and anyone with it can access the app, so only share it with people you trust and avoid uploading private images. Press `Ctrl+C` on your computer to stop the app. If the link expires, run Step 2 again.
+
 ## Reproduce training
 
 [Open notebook in Colab](https://colab.research.google.com/github/DellyCodez/BinScan/blob/main/BinScan.ipynb) or open `BinScan.ipynb` from this repository. Select a GPU runtime and run all cells in order. The notebook downloads the prepared dataset and trains both models, selects by validation macro F1, evaluates the held-out test split and saves artifacts to `binscan_results/`. See [dataset instructions](data/README.md) for manual download if needed. Internet access is needed for the dataset and ImageNet initialization. The recorded run used TensorFlow 2.21.0 and seed 42. Results may vary with hardware and training.
