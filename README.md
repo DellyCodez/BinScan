@@ -26,7 +26,7 @@ Click the address bar at the top of File Explorer, type `powershell` and press E
 python --version
 ```
 
-It should show Python 3.12 or 3.13. If a different version is displayed, run py -0p to view your installed Python versions. If Python 3.12 or 3.13 is already installed, replace python in the first command of Step 4 with py -3.12 or py -3.13, respectively. If neither version is installed, follow Step 1 and reopen PowerShell.
+It should show Python 3.12 or 3.13. If a different version is displayed, run `py -0p` to view your installed Python versions. If Python 3.12 or 3.13 is already installed, replace `python` in the first command of Step 4 with `py -3.12` or `py -3.13`, respectively. If neither version is installed, follow Step 1 and reopen PowerShell.
 
 **Step 4: Install the required packages**
 
